@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternal Wellness Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://images.pexels.com/photos/3845328/pexels-photo-3845328.jpeg?auto=compress&cs=tinysrgb&w=600') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            transition: background 0.3s ease;
+        }
+
+        nav {
+            background: rgba(255, 230, 240, 0.8);
+            padding: 15px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            display: inline;
+            margin: 0 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e91e63;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 20px;
+            transition: background 0.3s ease, color 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a:hover {
+            background-color: #fcd5e2;
+            color: #d11252;
+        }
+
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section h2 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            font-size: 2.5em;
+        }
+
+        .section p {
+            line-height: 1.8;
+            text-align: justify;
+            animation: fadeInUp 1s ease-out;
+            border-left: 3px solid #fcd5e2;
+            padding-left: 20px;
+            font-size: 1.1em;
+        }
+
+        .appointment-form {
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            max-width: 700px;
+            margin: 30px auto;
+            animation: fadeIn 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .appointment-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e91e63;
+            font-size: 1.1em;
+        }
+
+        .appointment-form input,
+        .appointment-form select,
+        .appointment-form textarea {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 2px solid #fcd5e2;
+            border-radius: 10px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.7);
+            font-size: 1em;
+        }
+
+        .appointment-form input:focus,
+        .appointment-form select:focus,
+        .appointment-form textarea:focus {
+            border-color: #e91e63;
+        }
+
+        .appointment-form button {
+            background: linear-gradient(to right, #e91e63, #d11252);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .appointment-form button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .faq-item {
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            cursor: pointer;
+            position: relative;
+            padding-right: 30px;
+            color: #e91e63;
+            font-size: 1.15em;
+        }
+
+        .faq-question::after {
+            content: '\f067';
+            font-family: 'FontAwesome';
+            position: absolute;
+            right: 0;
+            top: 5px;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '\f068';
+        }
+
+        .faq-answer {
+            display: none;
+            padding-top: 15px;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .help-center-item {
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+        }
+
+        .help-center-item div {
+            flex: 1;
+        }
+
+        .help-center-item h3 {
+            color: #e91e63;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .help-center-item p {
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .testimonials {
+            padding: 40px 20px;
+            background: rgba(255, 220, 230, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial p {
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .newsletter {
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            max-width: 700px;
+            margin: 30px auto;
+            animation: fadeIn 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e91e63;
+            font-size: 1.1em;
+        }
+
+        .newsletter input {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 2px solid #fcd5e2;
+            border-radius: 10px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.7);
+            font-size: 1em;
+        }
+
+        .newsletter input:focus {
+            border-color: #e91e63;
+        }
+
+        .newsletter button {
+            background: linear-gradient(to right, #e91e63, #d11252);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .contact {
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            max-width: 700px;
+            margin: 30px auto;
+            animation: fadeIn 1s ease-out;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .contact h3 {
+            color: #e91e63;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .contact p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .contact a {
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#appointment">Appointment</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#helpcenter">Help Center</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="appointment" class="section">
+        <h2>Book an Appointment</h2>
+        <form class="appointment-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="date">Preferred Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Preferred Time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+
+            <button type="submit">Submit Appointment</button>
+        </form>
+    </section>
+
+    <section id="faqs" class="section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <div class="faq-question">What are the early signs of pregnancy?</div>
+            <div class="faq-answer">Early signs include missed period, nausea, fatigue, and breast tenderness.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">How often should I have prenatal checkups?</div>
+            <div class="faq-answer">Typically, monthly for the first 28 weeks, then bi-weekly until 36 weeks, and weekly until delivery.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">What foods should I avoid during pregnancy?</div>
+            <div class="faq-answer">Avoid raw fish, unpasteurized dairy, and high mercury fish.</div>
+        </div>
+    </section>
+
+    <section id="helpcenter" class="section">
+        <h2>Help Center</h2>
+        <div class="help-center-item">
+            <div>
+                <h3>Nutrition Guidance</h3>
+                <p>Learn about essential nutrients and dietary recommendations during pregnancy. <a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/pregnancy-nutrition/art-20045082" target="_blank">Read more</a></p>
+            </div>
+        </div>
+        <div class="help-center-item">
+            <div>
+                <h3>Exercise Tips</h3>
+                <p>Discover safe and effective exercises to maintain your health and well-being during pregnancy. <a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/exercise-during-pregnancy/art-20046896" target="_blank">Read more</a></p>
+            </div>
+        </div>
+        <div class="help-center-item">
+            <div>
+                <h3>Mental Health Support</h3>
+                <p>Access resources and support for managing stress, anxiety, and emotional well-being during pregnancy. <a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/pregnancy/art-20046098" target="_blank">Read more</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section testimonials">
+        <h2>Testimonials</h2>
+        <div class="testimonial">
+            <p>"The Maternal Wellness Hub has been a lifesaver! The nutrition guidance helped me maintain a healthy diet, and the exercise tips kept me active throughout my pregnancy." - Sarah J.</p>
+        </div>
+        <div class="testimonial">
+            <p>"I cannot thank the team enough for their support. The mental health resources were incredibly helpful in managing my anxiety. Highly recommend!" - Emily R.</p>
+        </div>
+        <div class="testimonial">
+            <p>"Booking appointments was so easy, and the staff is always friendly and supportive. This hub is a must for all expectant mothers." - Jessica M.</p>
+        </div>
+    </section>
+
+    <section id="newsletter" class="section newsletter">
+        <h2>Subscribe to our Newsletter</h2>
+        <form>
+            <label for="newsletter-name">Name:</label>
+            <input type="text" id="newsletter-name" name="name" required>
+
+            <label for="newsletter-email">Email:</label>
+            <input type="email" id="newsletter-email" name="email" required>
+
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <section id="contact" class="section contact">
+        <h3>Contact Us</h3>
+        <p>If you have any questions or need further assistance, feel free to contact us at:</p>
+        <p>Email: <a href="mailto:info@maternalwellnesshub.com">info@maternalwellnesshub.com</a></p>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(function (item) {
+                item.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

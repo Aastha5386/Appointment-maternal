@@ -1,0 +1,368 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url('https://images.pexels.com/photos/3845328/pexels-photo-3845328.jpeg?auto=compress&cs=tinysrgb&w=600') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    transition: background 0.3s ease;
+}
+
+nav {
+    background: rgba(255, 230, 240, 0.8);
+    padding: 15px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    animation: fadeInDown 1s ease-out;
+}
+
+nav ul {
+    list-style: none;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    display: inline;
+    margin: 0 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+nav a {
+    text-decoration: none;
+    color: #e91e63;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav a:hover {
+    background-color: #fcd5e2;
+    color: #d11252;
+}
+
+.section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-out;
+}
+
+.section h2 {
+    color: #e91e63;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease-out;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    font-size: 2.5em;
+}
+
+.section p {
+    line-height: 1.8;
+    text-align: justify;
+    animation: fadeInUp 1s ease-out;
+    border-left: 3px solid #fcd5e2;
+    padding-left: 20px;
+    font-size: 1.1em;
+}
+
+.appointment-form {
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    max-width: 700px;
+    margin: 30px auto;
+    animation: fadeIn 1s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+.appointment-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #e91e63;
+    font-size: 1.1em;
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+    width: calc(100% - 24px);
+    padding: 12px;
+    margin-bottom: 25px;
+    border: 2px solid #fcd5e2;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-size: 1em;
+}
+
+.appointment-form input:focus,
+.appointment-form select:focus,
+.appointment-form textarea:focus {
+    border-color: #e91e63;
+}
+
+.appointment-form button {
+    background: linear-gradient(to right, #e91e63, #d11252);
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.appointment-form button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.faq-item {
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+.faq-question {
+    font-weight: 600;
+    margin-bottom: 15px;
+    cursor: pointer;
+    position: relative;
+    padding-right: 30px;
+    color: #e91e63;
+    font-size: 1.15em;
+}
+
+.faq-question::after {
+    content: '\f067';
+    font-family: 'FontAwesome';
+    position: absolute;
+    right: 0;
+    top: 5px;
+}
+
+.faq-item.active .faq-question::after {
+    content: '\f068';
+}
+
+.faq-answer {
+    display: none;
+    padding-top: 15px;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.help-center-item {
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1s ease-out;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+}
+
+.help-center-item div {
+    flex: 1;
+}
+
+.help-center-item h3 {
+    color: #e91e63;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.help-center-item p {
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+.testimonials {
+    padding: 40px 20px;
+    background: rgba(255, 220, 230, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+.testimonial {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.testimonial p {
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+}
+
+.newsletter {
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    max-width: 700px;
+    margin: 30px auto;
+    animation: fadeIn 1s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+.newsletter label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #e91e63;
+    font-size: 1.1em;
+}
+
+.newsletter input {
+    width: calc(100% - 24px);
+    padding: 12px;
+    margin-bottom: 25px;
+    border: 2px solid #fcd5e2;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-size: 1em;
+}
+
+.newsletter input:focus {
+    border-color: #e91e63;
+}
+
+.newsletter button {
+    background: linear-gradient(to right, #e91e63, #d11252);
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.newsletter button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.contact {
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    max-width: 700px;
+    margin: 30px auto;
+    animation: fadeIn 1s ease-out;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.contact h3 {
+    color: #e91e63;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.contact p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.contact a {
+    color: #e91e63;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 350px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 1s ease-out;
+}
+
+.chatbot-header {
+    background: #e91e63;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.chatbot-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+.chatbot-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.chatbot-input input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 0;
+}
+
+.chatbot-input button {
+    background: #e91e63;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.chatbot-message {
+    margin-bottom: 10px;
+}
+
+.chatbot-message-user {
+    text-align: right;
+    color: #e91e63;
+}
+
+.chatbot-message-bot {
+    text-align: left;
+    color: #333;
+}
